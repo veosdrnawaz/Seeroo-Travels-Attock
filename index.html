@@ -14,30 +14,32 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* Modern CSS Reset & Variable Design Tokens */
+        /* Design System Variables */
         :root {
             --accent: #0066cc;
             --accent-hover: #004fad;
-            --accent-light: rgba(0, 102, 204, 0.1);
-            --bg-light: #ffffff;
-            --bg-dark: #09090b;
-            --bg-card-light: #f4f4f5;
-            --bg-card-dark: #18181b;
-            --text-light: #09090b;
-            --text-dark: #f4f4f5;
-            --text-muted-light: #52525b;
-            --text-muted-dark: #a1a1aa;
-            --border-light: #e4e4e7;
-            --border-dark: #27272a;
-            --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            --transition-fast: all 0.2s ease;
+            --accent-glow: rgba(0, 102, 204, 0.15);
+            --bg-parchment: #faf8f5;
+            --bg-parchment-card: #f5f2eb;
+            --bg-midnight: #0a0b10;
+            --bg-midnight-card: #12141c;
+            --text-midnight: #0a0b10;
+            --text-parchment: #f4f2ee;
+            --text-muted-midnight: #5e626e;
+            --text-muted-parchment: #8e95a5;
+            --border-midnight: #e5e0d8;
+            --border-parchment: #222533;
+            
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Outfit', sans-serif;
+            --transition-luxury: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: all 0.25s ease;
         }
 
+        /* Base Resets */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -48,44 +50,45 @@
             scroll-behavior: smooth;
             font-size: 16px;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
-            font-family: var(--font-body);
-            font-size: 1.0625rem; /* 17px Body Text */
-            line-height: 1.625;
-            background-color: var(--bg-light);
-            color: var(--text-light);
+            font-family: var(--font-sans);
+            font-size: 1.0625rem; /* 17px */
+            line-height: 1.6;
+            background-color: var(--bg-parchment);
+            color: var(--text-midnight);
             overflow-x: hidden;
         }
 
-        /* Scrollbar Design */
+        /* Typography */
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            max-width: 68ch; /* Max 70 characters per line */
+            color: var(--text-muted-midnight);
+        }
+
+        /* Scrollbar */
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: var(--bg-light);
+            background: var(--bg-midnight);
         }
         ::-webkit-scrollbar-thumb {
-            background: var(--border-light);
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--text-muted-dark);
+            background: var(--accent);
+            border-radius: 3px;
         }
 
-        /* Typography Hierarchy (Apple-Inspired Tight Headline Spacing) */
-        h1, h2, h3, h4 {
-            font-family: var(--font-display);
-            font-weight: 600;
-            line-height: 1.15;
-            letter-spacing: -0.03em;
-        }
-
-        /* Full-Bleed Alternating Sections with Luxury Whitespace */
+        /* Section Layouts */
         section {
-            padding: 8rem 2rem;
+            padding: 10rem 2rem;
             position: relative;
             overflow: hidden;
             display: flex;
@@ -101,64 +104,112 @@
             z-index: 2;
         }
 
+        /* Soft Grain Overlay */
+        .grain-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3 PreservingAspectRatio='none'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Theme Variants */
         .theme-light {
-            background-color: var(--bg-light);
-            color: var(--text-light);
+            background-color: var(--bg-parchment);
+            color: var(--text-midnight);
         }
 
         .theme-dark {
-            background-color: var(--bg-dark);
-            color: var(--text-dark);
+            background-color: var(--bg-midnight);
+            color: var(--text-parchment);
         }
 
-        /* Pill-Shaped Buttons & CTAs */
+        .theme-dark p {
+            color: var(--text-muted-parchment);
+        }
+
+        /* Buttons & CTAs */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.9rem 2.2rem;
+            padding: 0.95rem 2.5rem;
             border-radius: 9999px;
-            font-family: var(--font-display);
-            font-size: 0.95rem;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
             font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
             text-decoration: none;
             cursor: pointer;
-            transition: var(--transition-smooth);
+            transition: var(--transition-luxury);
             border: none;
             outline: none;
             position: relative;
+            z-index: 2;
         }
 
         .btn-primary {
             background-color: var(--accent);
             color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 102, 204, 0.25);
         }
 
         .btn-primary:hover {
             background-color: var(--accent-hover);
             transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 102, 204, 0.4);
         }
 
         .btn-secondary {
             background-color: transparent;
             color: inherit;
             border: 1px solid currentColor;
-            margin-left: 1rem;
+            opacity: 0.8;
         }
 
         .btn-secondary:hover {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
             transform: translateY(-2px);
+            opacity: 1;
         }
 
         .theme-light .btn-secondary:hover {
-            background-color: rgba(0, 0, 0, 0.05);
+            background-color: rgba(0, 0, 0, 0.03);
         }
 
-        /* Custom Dynamic Scroll Reveals */
+        /* Section Headings */
+        .section-label {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 4vw, 3.75rem);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            font-weight: 300;
+            max-width: 650px;
+            margin-bottom: 3.5rem;
+        }
+
+        /* Custom Reveal System */
         .reveal {
             opacity: 0;
-            transform: translateY(40px);
+            transform: translateY(30px);
             transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -167,112 +218,70 @@
             transform: translateY(0);
         }
 
-        /* Custom Interactive Cursor */
-        .custom-cursor {
-            width: 20px;
-            height: 20px;
-            border: 2px solid var(--accent);
-            border-radius: 50%;
-            position: fixed;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 9999;
-            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
-            mix-blend-mode: difference;
-        }
-
-        .custom-cursor-dot {
-            width: 6px;
-            height: 6px;
-            background-color: var(--accent);
-            border-radius: 50%;
-            position: fixed;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 9999;
-        }
-
         /* ----------------------------------------------- */
-        /* NAVIGATION BAR */
+        /* HEADER (NOT STICKY) */
         /* ----------------------------------------------- */
         header {
-            position: fixed;
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            z-index: 1000;
-            padding: 1.5rem 2rem;
-            transition: var(--transition-smooth);
-            background: transparent;
+            height: 80px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            padding: 0 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        header.scrolled {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 1px 0 rgba(0,0,0,0.05);
-            padding: 1rem 2rem;
-        }
-
-        header.scrolled-dark {
-            background: rgba(9, 9, 11, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 1px 0 rgba(255,255,255,0.05);
-            padding: 1rem 2rem;
-        }
-
-        header .nav-container {
-            max-width: 1200px;
+        .header-container {
+            width: 100%;
+            max-width: 1300px;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
-        .logo {
-            font-family: var(--font-display);
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .nav-links {
+        .logo-group {
             display: flex;
-            list-style: none;
-            gap: 2.5rem;
-        }
-
-        .nav-links a {
+            align-items: center;
+            gap: 0.75rem;
             text-decoration: none;
-            color: inherit;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: var(--transition-fast);
-            opacity: 0.8;
+            color: #ffffff;
         }
 
-        .nav-links a:hover {
-            opacity: 1;
+        .logo-icon {
             color: var(--accent);
         }
 
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            border: none;
-            background: transparent;
+        .logo-wordmark {
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 1.15rem;
+            letter-spacing: 0.15em;
         }
 
-        .hamburger span {
-            width: 25px;
-            height: 2px;
-            background-color: currentColor;
+        .minimal-nav {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .minimal-nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.7;
             transition: var(--transition-fast);
+        }
+
+        .minimal-nav a:hover {
+            opacity: 1;
+            color: var(--accent);
         }
 
         /* ----------------------------------------------- */
@@ -280,385 +289,545 @@
         /* ----------------------------------------------- */
         #hero {
             height: 100vh;
-            min-height: 750px;
-            background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            min-height: 800px;
+            background: linear-gradient(to bottom, rgba(10, 11, 16, 0.3), rgba(10, 11, 16, 0.9)), url('https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
             color: #ffffff;
             text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding-top: 6rem;
+            padding-top: 120px;
         }
 
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
+        .hero-glow {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 102, 204, 0.18), transparent 70%);
+            pointer-events: none;
+            z-index: 1;
         }
 
         .hero-tag {
-            font-family: var(--font-display);
-            font-size: 0.9rem;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
             letter-spacing: 0.25em;
             text-transform: uppercase;
             color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
             display: inline-block;
         }
 
         h1.hero-title {
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
-            margin-bottom: 1.5rem;
-            font-weight: 600;
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6vw, 5.5rem);
             line-height: 1.05;
+            font-weight: 400;
+            margin-bottom: 2rem;
         }
 
-        .hero-sub {
-            font-size: clamp(1.1rem, 2vw, 1.35rem);
+        .hero-desc {
+            font-size: clamp(1.15rem, 2vw, 1.45rem);
             font-weight: 300;
             max-width: 650px;
-            margin: 0 auto 3rem;
+            margin: 0 auto 3.5rem;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+
+        .hero-actions {
+            margin-bottom: 4rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .trust-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .trust-avatar-group {
+            display: flex;
+        }
+
+        .trust-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #0a0b10;
+            margin-left: -8px;
+        }
+
+        .trust-avatar:first-child {
+            margin-left: 0;
+        }
+
+        .trust-pill-text {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
             opacity: 0.9;
         }
 
-        .cta-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-microcopy {
-            font-size: 0.8rem;
-            opacity: 0.7;
-            letter-spacing: 0.05em;
-            display: block;
-        }
-
         /* ----------------------------------------------- */
-        /* ABOUT SECTION */
+        /* TRUST STRIP */
         /* ----------------------------------------------- */
-        #about {
-            background-color: var(--bg-light);
+        #trust-strip {
+            background-color: var(--bg-midnight);
+            padding: 4rem 2rem;
+            border-bottom: 1px solid var(--border-parchment);
         }
 
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
+        .trust-strip-container {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
         }
 
-        .section-label {
-            font-family: var(--font-display);
-            font-size: 0.85rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
+        .trust-strip-item {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .trust-strip-icon-box {
             color: var(--accent);
-            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .trust-strip-content h4 {
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
             font-weight: 600;
-            display: block;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+            color: var(--text-parchment);
         }
 
-        .section-title {
-            font-size: clamp(2rem, 3.5vw, 3rem);
-            color: var(--text-light);
-            margin-bottom: 2rem;
+        .trust-strip-content p {
+            font-size: 0.85rem;
+            color: var(--text-muted-parchment);
+            margin: 0;
         }
 
-        .theme-dark .section-title {
-            color: var(--text-dark);
+        /* ----------------------------------------------- */
+        /* TOURS BENTO GRID */
+        /* ----------------------------------------------- */
+        #tours {
+            background-color: var(--bg-parchment);
         }
 
-        .about-text p {
-            margin-bottom: 1.5rem;
-            color: var(--text-muted-light);
-        }
-
-        .about-features {
-            margin-top: 2.5rem;
+        /* Bento Structure */
+        .bento-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 2rem;
         }
 
-        .feature-card {
-            border-left: 2px solid var(--accent);
-            padding-left: 1rem;
-        }
-
-        .feature-card h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .feature-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted-light);
-            margin-bottom: 0;
-        }
-
-        .about-image-container {
-            position: relative;
-            border-radius: 24px;
+        .bento-card {
+            background-color: var(--bg-parchment-card);
+            border-radius: 32px;
             overflow: hidden;
-            aspect-ratio: 4/5;
+            border: 1px solid var(--border-midnight);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition-luxury);
         }
 
-        .about-image {
+        .bento-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 102, 204, 0.3);
+        }
+
+        .bento-hero {
+            grid-column: span 2;
+            flex-direction: row;
+        }
+
+        .bento-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+        }
+
+        .bento-hero .bento-image-wrapper {
+            width: 50%;
+            height: auto;
+        }
+
+        .bento-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: var(--transition-luxury);
         }
 
-        .about-image-container:hover .about-image {
+        .bento-card:hover .bento-image {
             transform: scale(1.05);
         }
 
-        /* ----------------------------------------------- */
-        /* TOURS SECTION */
-        /* ----------------------------------------------- */
-        #tours {
-            background-color: var(--bg-dark);
-        }
-
-        .tours-header {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 5rem;
-        }
-
-        .tours-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2.5rem;
-        }
-
-        .tour-card {
-            background-color: var(--bg-card-dark);
-            border-radius: 24px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--border-dark);
-            transition: var(--transition-smooth);
-        }
-
-        .tour-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--accent);
-        }
-
-        .tour-img-wrapper {
-            position: relative;
-            width: 100%;
-            height: 250px;
-            overflow: hidden;
-        }
-
-        .tour-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .tour-card:hover .tour-img {
-            transform: scale(1.06);
-        }
-
-        .tour-badge {
+        .bento-card-badge {
             position: absolute;
-            top: 1.25rem;
-            right: 1.25rem;
-            background: rgba(9, 9, 11, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 0.4rem 1rem;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.5rem 1.25rem;
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.05em;
-            color: var(--text-dark);
-            border: 1px solid var(--border-dark);
-        }
-
-        .tour-content {
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .tour-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            color: var(--accent);
-            font-weight: 500;
-            margin-bottom: 1rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            border: 1px solid var(--border-midnight);
+            color: var(--text-midnight);
+            z-index: 5;
         }
 
-        .tour-title {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
+        .bento-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 100%;
         }
 
-        .tour-desc {
-            font-size: 0.95rem;
-            color: var(--text-muted-dark);
+        .bento-hero .bento-content {
+            width: 50%;
+        }
+
+        .bento-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 1.5rem;
-            flex-grow: 1;
         }
 
-        .tour-details-list {
-            list-style: none;
+        .bento-date {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+        }
+
+        .bento-audience {
+            font-size: 0.75rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 500;
+        }
+
+        .bento-title {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .bento-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted-midnight);
             margin-bottom: 2rem;
-            border-top: 1px solid var(--border-dark);
-            padding-top: 1.25rem;
         }
 
-        .tour-details-list li {
+        .bento-features {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .bento-features li {
             font-size: 0.85rem;
-            color: var(--text-muted-dark);
             margin-bottom: 0.5rem;
+            color: var(--text-muted-midnight);
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .tour-details-list li::before {
-            content: "✓";
-            color: var(--accent);
-            font-weight: bold;
+        .bento-features li::before {
+            content: "";
+            width: 4px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 50%;
         }
 
-        .tour-footer {
+        .bento-footer {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-midnight);
+            padding-top: 1.5rem;
             margin-top: auto;
         }
 
-        .tour-price-box {
+        .bento-price-group {
             display: flex;
             flex-direction: column;
         }
 
-        .tour-price-label {
-            font-size: 0.75rem;
-            color: var(--text-muted-dark);
+        .bento-price-label {
+            font-size: 0.7rem;
             text-transform: uppercase;
+            color: var(--text-muted-midnight);
+            letter-spacing: 0.05em;
         }
 
-        .tour-price {
+        .bento-price {
             font-size: 1.6rem;
             font-family: var(--font-display);
             font-weight: 600;
-            color: var(--text-dark);
+        }
+
+        /* ----------------------------------------------- */
+        /* WHY TRAVEL WITH US */
+        /* ----------------------------------------------- */
+        #why-us {
+            background-color: var(--bg-midnight);
+            border-top: 1px solid var(--border-parchment);
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .why-us-card {
+            background: var(--bg-midnight-card);
+            border: 1px solid var(--border-parchment);
+            padding: 3rem;
+            border-radius: 24px;
+            transition: var(--transition-luxury);
+        }
+
+        .why-us-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .why-us-icon {
+            color: var(--accent);
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .why-us-card h3 {
+            font-family: var(--font-sans);
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            color: var(--text-parchment);
+        }
+
+        .why-us-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted-parchment);
+            line-height: 1.6;
+        }
+
+        /* ----------------------------------------------- */
+        /* SOCIAL PROOF / REVIEWS */
+        /* ----------------------------------------------- */
+        #reviews {
+            background-color: var(--bg-parchment);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--bg-parchment-card);
+            border: 1px solid var(--border-midnight);
+            padding: 3rem;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-rating {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .review-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--text-midnight);
+            margin-bottom: 2rem;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .review-author-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--border-midnight);
+        }
+
+        .review-author-info h4 {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-midnight);
+        }
+
+        .review-author-info span {
+            font-size: 0.75rem;
+            color: var(--text-muted-midnight);
         }
 
         /* ----------------------------------------------- */
         /* BOOKING SECTION */
         /* ----------------------------------------------- */
         #booking {
-            background-color: var(--bg-light);
+            background-color: var(--bg-midnight);
         }
 
-        .booking-container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--bg-card-light);
-            padding: 4rem;
-            border-radius: 32px;
-            border: 1px solid var(--border-light);
+        .booking-panel {
+            background: var(--bg-midnight-card);
+            border: 1px solid var(--border-parchment);
+            border-radius: 40px;
+            padding: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 102, 204, 0.12), transparent 70%);
+            pointer-events: none;
+            z-index: 1;
         }
 
         .booking-intro {
             text-align: center;
-            margin-bottom: 3.5rem;
-        }
-
-        .booking-intro p {
-            color: var(--text-muted-light);
-            margin-top: 0.5rem;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+            position: relative;
+            z-index: 2;
         }
 
         .booking-form {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .form-full {
-            grid-column: span 2;
+            gap: 2.5rem;
+            position: relative;
+            z-index: 2;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
             position: relative;
         }
 
-        .form-label {
-            font-family: var(--font-display);
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-light);
-            letter-spacing: 0.03em;
-        }
-
-        .form-input {
-            padding: 1rem 1.25rem;
-            border-radius: 12px;
-            border: 1px solid var(--border-light);
-            background: #ffffff;
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            color: var(--text-light);
-            transition: var(--transition-fast);
-            outline: none;
+        .floating-input {
             width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-parchment);
+            padding: 1rem 0;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: var(--text-parchment);
+            outline: none;
+            transition: var(--transition-fast);
         }
 
-        .form-input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        .floating-label {
+            position: absolute;
+            left: 0;
+            top: 1rem;
+            font-size: 1rem;
+            color: var(--text-muted-parchment);
+            pointer-events: none;
+            transition: var(--transition-fast);
         }
 
-        textarea.form-input {
-            resize: vertical;
-            min-height: 120px;
+        /* Active/Focus state for inputs */
+        .floating-input:focus ~ .floating-label,
+        .floating-input:not(:placeholder-shown) ~ .floating-label {
+            top: -0.75rem;
+            font-size: 0.75rem;
+            color: var(--accent);
         }
 
-        .form-microcopy {
-            font-size: 0.8rem;
-            color: var(--text-muted-light);
-            text-align: center;
-            margin-top: 1.5rem;
+        .floating-input:focus {
+            border-bottom-color: var(--accent);
         }
 
-        /* Success & Loading Overlays */
+        .form-select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg fill=%22%238e95a5%22 height=%2224%22 viewBox=%220 0 24 24%22 width=%2224%22 xmlns=%22http://www.w3.org/2000/svg%22><path d=%22M7 10l5 5 5-5z%22/></svg>');
+            background-repeat: no-repeat;
+            background-position: right center;
+        }
+
         .form-overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(255,255,255,0.98);
+            background: rgba(10, 11, 16, 0.98);
+            backdrop-filter: blur(10px);
             z-index: 10;
-            border-radius: 32px;
+            border-radius: 40px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             opacity: 0;
             pointer-events: none;
-            transition: var(--transition-smooth);
+            transition: var(--transition-luxury);
             text-align: center;
-            padding: 2rem;
+            padding: 3rem;
         }
 
         .form-overlay.active {
@@ -669,11 +838,11 @@
         .spinner {
             width: 50px;
             height: 50px;
-            border: 3px solid rgba(0, 102, 204, 0.1);
+            border: 3px solid rgba(0, 102, 204, 0.15);
             border-top: 3px solid var(--accent);
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
         }
 
         @keyframes spin {
@@ -681,398 +850,407 @@
             100% { transform: rotate(360deg); }
         }
 
-        .overlay-title {
-            font-size: 1.75rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .overlay-desc {
-            color: var(--text-muted-light);
-            max-width: 400px;
-            margin-bottom: 2rem;
-        }
-
-        /* Error Text */
-        .error-message {
-            color: #d93838;
+        .error-msg {
+            color: #ef4444;
             font-size: 0.75rem;
-            margin-top: 0.25rem;
+            margin-top: 0.5rem;
             display: none;
         }
 
         /* ----------------------------------------------- */
-        /* CONTACT SECTION */
+        /* FAQ ACCORDION */
         /* ----------------------------------------------- */
-        #contact {
-            background-color: var(--bg-dark);
-            color: var(--text-dark);
+        #faqs {
+            background-color: var(--bg-parchment);
+            border-top: 1px solid var(--border-midnight);
         }
 
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 6rem;
-            align-items: start;
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
         }
 
-        .contact-info {
+        .faq-item {
+            border-bottom: 1px solid var(--border-midnight);
+            padding: 2rem 0;
+        }
+
+        .faq-question {
             display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            text-align: left;
         }
 
-        .contact-item h4 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-dark);
+        .faq-question h3 {
+            font-family: var(--font-sans);
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--text-midnight);
         }
 
-        .contact-item p {
-            color: var(--text-muted-dark);
-            font-size: 0.95rem;
-        }
-
-        .contact-item a {
+        .faq-icon-box {
             color: var(--accent);
-            text-decoration: none;
             transition: var(--transition-fast);
         }
 
-        .contact-item a:hover {
-            color: var(--text-dark);
-        }
-
-        .map-wrapper {
-            width: 100%;
-            height: 400px;
-            border-radius: 24px;
+        .faq-answer {
+            max-height: 0;
             overflow: hidden;
-            border: 1px solid var(--border-dark);
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .map-iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
+        .faq-answer p {
+            font-size: 0.95rem;
+            color: var(--text-muted-midnight);
+            padding-top: 1.5rem;
+        }
+
+        .faq-item.active .faq-icon-box {
+            transform: rotate(45deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        /* ----------------------------------------------- */
+        /* FINAL CTA SECTION */
+        /* ----------------------------------------------- */
+        #final-cta {
+            background: linear-gradient(to top, rgba(10, 11, 16, 0.95), rgba(10, 11, 16, 0.6)), url('https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: #ffffff;
+            text-align: center;
+            padding: 12rem 2rem;
+        }
+
+        .final-cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .final-cta-content h2 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .final-cta-content p {
+            font-size: 1.25rem;
+            color: var(--text-muted-parchment);
+            margin: 0 auto 3.5rem;
         }
 
         /* ----------------------------------------------- */
         /* FOOTER */
         /* ----------------------------------------------- */
         footer {
-            background-color: var(--bg-dark);
-            color: var(--text-dark);
-            padding: 4rem 2rem 2rem;
-            border-top: 1px solid var(--border-dark);
+            background-color: var(--bg-midnight);
+            color: var(--text-parchment);
+            padding: 5rem 2rem 3rem;
+            border-top: 1px solid var(--border-parchment);
         }
 
         .footer-grid {
             max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-            border-bottom: 1px solid var(--border-dark);
-            padding-bottom: 3rem;
-            margin-bottom: 2rem;
+            margin: 0 auto 4rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
         }
 
-        .footer-brand {
+        .footer-info {
             max-width: 400px;
         }
 
-        .footer-logo {
-            font-family: var(--font-display);
-            font-size: 1.15rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            margin-bottom: 0.75rem;
-            display: block;
-        }
-
         .footer-tagline {
-            font-size: 0.9rem;
-            color: var(--text-muted-dark);
-            line-height: 1.5;
+            font-size: 0.95rem;
+            color: var(--text-muted-parchment);
+            margin-top: 1.5rem;
+            line-height: 1.6;
         }
 
-        .footer-socials {
+        .footer-links-group h4 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links-list {
+            list-style: none;
             display: flex;
-            gap: 1.5rem;
+            flex-direction: column;
+            gap: 0.75rem;
         }
 
-        .footer-socials a {
-            color: var(--text-muted-dark);
+        .footer-links-list a {
             text-decoration: none;
+            color: var(--text-muted-parchment);
             font-size: 0.9rem;
             transition: var(--transition-fast);
         }
 
-        .footer-socials a:hover {
-            color: var(--accent);
+        .footer-links-list a:hover {
+            color: var(--text-parchment);
         }
 
         .footer-bottom {
             max-width: 1200px;
             margin: 0 auto;
+            border-top: 1px solid var(--border-parchment);
+            padding-top: 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 0.8rem;
-            color: var(--text-muted-dark);
+            color: var(--text-muted-parchment);
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 1.5rem;
         }
 
         /* ----------------------------------------------- */
-        /* RESPONSIVE DESIGN STYLES */
+        /* RESPONSIVE DESIGN BREAKPOINTS */
         /* ----------------------------------------------- */
         @media (max-width: 1024px) {
-            .about-grid, .contact-grid {
+            .bento-grid {
                 grid-template-columns: 1fr;
-                gap: 4rem;
             }
-            .tours-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .bento-hero {
+                grid-column: span 1;
+                flex-direction: column;
+            }
+            .bento-hero .bento-image-wrapper {
+                width: 100%;
+                height: 300px;
+            }
+            .bento-hero .bento-content {
+                width: 100%;
+            }
+            .why-us-grid, .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
             }
         }
 
         @media (max-width: 834px) {
             section {
-                padding: 6rem 1.5rem;
+                padding: 8rem 1.5rem;
             }
-            .booking-container {
-                padding: 3rem 2rem;
+            header {
+                padding: 0 1.5rem;
+            }
+            .booking-panel {
+                padding: 4rem 2rem;
+            }
+            .booking-form {
+                grid-template-columns: 1fr;
+                gap: 2rem;
             }
         }
 
         @media (max-width: 640px) {
-            .tours-grid {
-                grid-template-columns: 1fr;
-            }
-            .booking-form {
-                grid-template-columns: 1fr;
-            }
-            .form-full {
-                grid-column: span 1;
-            }
-            .nav-links {
-                display: none; /* In production, toggled via Mobile Menu Class */
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: var(--bg-light);
+            .hero-actions {
                 flex-direction: column;
-                padding: 2rem;
-                gap: 1.5rem;
-                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
-                border-top: 1px solid var(--border-light);
-            }
-            .theme-dark .nav-links {
-                background: var(--bg-dark);
-                border-top: 1px solid var(--border-dark);
-            }
-            .nav-links.mobile-active {
-                display: flex;
-            }
-            .hamburger {
-                display: flex;
-            }
-            .cta-group {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
                 align-items: center;
+                gap: 1rem;
             }
             .btn {
                 width: 100%;
-                max-width: 300px;
+                max-width: 320px;
             }
-            .btn-secondary {
-                margin-left: 0;
+            .minimal-nav {
+                display: none;
             }
-            .custom-cursor, .custom-cursor-dot {
-                display: none !important; /* Disable on mobile for UX */
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
             }
         }
 
         @media (max-width: 480px) {
             section {
-                padding: 5rem 1rem;
+                padding: 6rem 1rem;
             }
-            .footer-grid {
-                flex-direction: column;
-                align-items: flex-start;
+            .bento-content, .booking-panel, .why-us-card, .review-card {
+                padding: 2rem 1.5rem;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Custom Cursor -->
-    <div class="custom-cursor" id="customCursor"></div>
-    <div class="custom-cursor-dot" id="customCursorDot"></div>
+    <div class="grain-overlay"></div>
 
-    <!-- Navigation Header -->
-    <header id="header">
-        <div class="nav-container">
-            <a href="#" class="logo">SEEROO</a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#tours">Upcoming Tours</a></li>
-                <li><a href="#booking">Book Now</a></li>
-                <li><a href="#contact">Contact</a></li>
+    <!-- 1️⃣ HEADER (NOT STICKY) -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo-group">
+                <!-- SVG Icon wordmark -->
+                <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+                <span class="logo-wordmark">SEEROO</span>
+            </a>
+            <ul class="minimal-nav">
+                <li><a href="#tours">Expeditions</a></li>
+                <li><a href="#why-us">Standards</a></li>
+                <li><a href="#reviews">Journals</a></li>
+                <li><a href="#faqs">Support</a></li>
             </ul>
-            <div style="display: flex; align-items: center; gap: 1rem;">
-                <a href="#booking" class="btn btn-primary btn-magnetic" style="padding: 0.6rem 1.5rem; font-size: 0.85rem;">Reserve Seat</a>
-                <button class="hamburger" id="hamburger" aria-label="Toggle Navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
+            <a href="#booking" class="btn btn-primary btn-magnetic" style="padding: 0.6rem 1.5rem; font-size: 0.8rem; box-shadow: none;">Reserve</a>
         </div>
     </header>
 
-    <!-- 1️⃣ HERO SECTION -->
+    <!-- 2️⃣ CINEMATIC HERO -->
     <section id="hero">
-        <div class="hero-content">
+        <div class="hero-glow"></div>
+        <div class="container">
             <span class="hero-tag">Escape. Explore. Experience.</span>
-            <h1 class="hero-title">Discover Pakistan. Travel with Safety.</h1>
-            <p class="hero-sub">Providing premium, secure, and thoughtfully curated domestic tour packages designed exclusively for families and female travelers from Attock City.</p>
-            <div class="cta-group">
-                <a href="#booking" class="btn btn-primary btn-magnetic">Reserve Your Seat</a>
-                <a href="#tours" class="btn btn-secondary btn-magnetic">Explore Upcoming Tours</a>
-            </div>
-            <span class="hero-microcopy">Limited seats available. Secure your reservations today.</span>
-        </div>
-    </section>
-
-    <!-- 2️⃣ ABOUT SECTION -->
-    <section id="about" class="theme-light">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-text reveal">
-                    <span class="section-label">Our Philosophy</span>
-                    <h2 class="section-title">Designed for Families, Vetted for Complete Safety</h2>
-                    <p>At Seeroo Travels Attock, we recognize that true adventure begins with peace of mind. We specialize in crafting high-end domestic tours that prioritize the privacy, absolute safety, and premium comfort of families and female travelers.</p>
-                    <p>From modern, comfortable transport systems to vetted premium hotel accommodations, we design journeys that allow you to discover Pakistan's beauty without worry.</p>
-                    
-                    <div class="about-features">
-                        <div class="feature-card">
-                            <h4>Safe Cohorts</h4>
-                            <p>Exclusively family-only environments to guarantee comfort for ladies and children.</p>
-                        </div>
-                        <div class="feature-card">
-                            <h4>Premium Logistics</h4>
-                            <p>Luxury travel liners, vetted top-tier hotels, and trusted tour managers.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image-container reveal" style="transition-delay: 0.2s;">
-                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80" alt="Majestic Pakistani Mountains representing safe and peaceful family exploration" class="about-image">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3️⃣ TOURS SECTION -->
-    <section id="tours" class="theme-dark">
-        <div class="container">
-            <div class="tours-header reveal">
-                <span class="section-label">Curated Journeys</span>
-                <h2 class="section-title" style="color: var(--text-dark);">Upcoming Premium Expeditions</h2>
-                <p style="color: var(--text-muted-dark);">Choose from our hand-picked routes designed to showcase the beauty of Pakistan with maximum comfort.</p>
-            </div>
+            <h1 class="hero-title">The Sanctuary of Safe Exploration.<br>Premium Family Tours.</h1>
+            <p class="hero-desc">Artfully curated, highly secure domestic journeys designed exclusively for families and female travelers from Attock City.</p>
             
-            <div class="tours-grid">
-                <!-- Tour 1 -->
-                <div class="tour-card reveal">
-                    <div class="tour-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1527004013197-933c4bb611b3?auto=format&fit=crop&w=800&q=80" alt="Hunza Valley Autumn Odyssey" class="tour-img">
-                        <span class="tour-badge">Popular</span>
+            <div class="hero-actions">
+                <a href="#booking" class="btn btn-primary btn-magnetic">Reserve Your Seat</a>
+                <a href="#tours" class="btn btn-secondary btn-magnetic">View Upcoming Tours</a>
+            </div>
+
+            <div class="trust-pill reveal">
+                <div class="trust-avatar-group">
+                    <img class="trust-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Family user">
+                    <img class="trust-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="Family user">
+                    <img class="trust-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Family user">
+                </div>
+                <span class="trust-pill-text">Trusted by 1,200+ local families</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3️⃣ TRUST STRIP -->
+    <section id="trust-strip">
+        <div class="container">
+            <div class="trust-strip-container">
+                <!-- Trust 1 -->
+                <div class="trust-strip-item">
+                    <div class="trust-strip-icon-box">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
                     </div>
-                    <div class="tour-content">
-                        <div class="tour-meta">
-                            <span>7 Days</span>
-                            <span>Oct 12 - Oct 18</span>
-                        </div>
-                        <h3 class="tour-title">Hunza Valley Odyssey</h3>
-                        <p class="tour-desc">Experience the iconic golden autumn of Hunza. Fully guided, secure tour for families offering beautiful valley sights, historic forts, and safe, comfortable stays.</p>
-                        <ul class="tour-details-list">
-                            <li>Premium 3-Star Hotels</li>
-                            <li>Luxury Saloon Coaster</li>
-                            <li>All Halal Meals Included</li>
-                            <li>Dedicated Tour Coordinator</li>
-                        </ul>
-                        <div class="tour-footer">
-                            <div class="tour-price-box">
-                                <span class="tour-price-label">Price per head</span>
-                                <span class="tour-price">PKR 65,000</span>
+                    <div class="trust-strip-content">
+                        <h4>Secure Cohorts</h4>
+                        <p>Strictly family-only & women-guided tours</p>
+                    </div>
+                </div>
+
+                <!-- Trust 2 -->
+                <div class="trust-strip-item">
+                    <div class="trust-strip-icon-box">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-1.1 0-2 .9-2 2v7c0 1.1.9 2 2 2h10c0-1.7 1.3-3 3-3z"></path>
+                            <circle cx="7.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="17.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                    </div>
+                    <div class="trust-strip-content">
+                        <h4>Executive Travel</h4>
+                        <p>Luxury coasters & carefully vetted driver desks</p>
+                    </div>
+                </div>
+
+                <!-- Trust 3 -->
+                <div class="trust-strip-item">
+                    <div class="trust-strip-icon-box">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="trust-strip-content">
+                        <h4>Vetted Lodging</h4>
+                        <p>Hand-picked, high-security 3-star and 4-star hotels</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4️⃣ TOURS BENTO GRID -->
+    <section id="tours" class="theme-light">
+        <div class="container">
+            <span class="section-label">Curated Destinations</span>
+            <h2 class="section-title">Seasonal Expeditions</h2>
+            <p class="section-subtitle">A selective collection of domestic escapes planned with precision and extreme safety benchmarks.</p>
+            
+            <div class="bento-grid">
+                <!-- Bento Card 1: Shogran & Siri Paye (Hero Card) -->
+                <div class="bento-card bento-hero reveal">
+                    <div class="bento-image-wrapper">
+                        <span class="bento-card-badge">Featured Destination</span>
+                        <img src="https://images.unsplash.com/photo-1527004013197-933c4bb611b3?auto=format&fit=crop&w=1200&q=80" alt="Shogran & Siri Paye Meadows" class="bento-image">
+                    </div>
+                    <div class="bento-content">
+                        <div>
+                            <div class="bento-card-meta">
+                                <span class="bento-date">Aug 24 – Aug 28</span>
+                                <span class="bento-audience">Families & Couples</span>
                             </div>
-                            <a href="#booking" class="btn btn-primary btn-magnetic" style="padding: 0.6rem 1.25rem; font-size: 0.8rem;" onclick="selectTour('Hunza Valley Odyssey')">Book Now</a>
+                            <h3 class="bento-title">Shogran & Siri Paye</h3>
+                            <p class="bento-desc">Witness the lush, clouds-draped highlands of Siri Paye. A slow-paced luxury retreat featuring premium hotel stays and secure private jeep treks.</p>
+                            <ul class="bento-features">
+                                <li>Lodging at Pine Park Resort Shogran</li>
+                                <li>Dedicated family-only coaster cabins</li>
+                                <li>Fully secure local coordination</li>
+                            </ul>
+                        </div>
+                        <div class="bento-footer">
+                            <div class="bento-price-group">
+                                <span class="bento-price-label">Per person</span>
+                                <span class="bento-price">PKR 45,000</span>
+                            </div>
+                            <a href="#booking" class="btn btn-primary" onclick="selectTour('Shogran & Siri Paye')">Book</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Tour 2 -->
-                <div class="tour-card reveal" style="transition-delay: 0.1s;">
-                    <div class="tour-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80" alt="Neelum Valley Escape" class="tour-img">
-                        <span class="tour-badge">Trending</span>
+                <!-- Bento Card 2: Siran Valley & Khanpur Dam -->
+                <div class="bento-card reveal" style="transition-delay: 0.15s;">
+                    <div class="bento-image-wrapper">
+                        <span class="bento-card-badge">Weekend getaway</span>
+                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="Siran Valley Streams" class="bento-image">
                     </div>
-                    <div class="tour-content">
-                        <div class="tour-meta">
-                            <span>5 Days</span>
-                            <span>Sep 05 - Sep 09</span>
-                        </div>
-                        <h3 class="tour-title">Neelum Valley Escape</h3>
-                        <p class="tour-desc">Wander through lush green meadows and rushing rivers in Kashmir. Handpicked hotels away from crowds to guarantee family privacy and safety.</p>
-                        <ul class="tour-details-list">
-                            <li>Riverview Hotel Lodging</li>
-                            <li>4x4 Jeeps for Local Sightseeing</li>
-                            <li>Complementary Bonfire & Tea</li>
-                            <li>Vetted Local Drivers</li>
-                        </ul>
-                        <div class="tour-footer">
-                            <div class="tour-price-box">
-                                <span class="tour-price-label">Price per head</span>
-                                <span class="tour-price">PKR 48,000</span>
+                    <div class="bento-content">
+                        <div>
+                            <div class="bento-card-meta">
+                                <span class="bento-date">Sept 12 – Sept 14</span>
+                                <span class="bento-audience">Families & Ladies</span>
                             </div>
-                            <a href="#booking" class="btn btn-primary btn-magnetic" style="padding: 0.6rem 1.25rem; font-size: 0.8rem;" onclick="selectTour('Neelum Valley Escape')">Book Now</a>
+                            <h3 class="bento-title">Siran & Khanpur</h3>
+                            <p class="bento-desc">Explore the unexplored meadows of Siran Valley and unwind with premium water sports at Khanpur Dam.</p>
+                            <ul class="bento-features">
+                                <li>Boating and Jet Ski activities included</li>
+                                <li>Secure riverside dining layout</li>
+                                <li>Pickup directly from Attock Cantt</li>
+                            </ul>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Tour 3 -->
-                <div class="tour-card reveal" style="transition-delay: 0.2s;">
-                    <div class="tour-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="One Day Khanpur Lake Retreat" class="tour-img">
-                        <span class="tour-badge">Weekend</span>
-                    </div>
-                    <div class="tour-content">
-                        <div class="tour-meta">
-                            <span>1 Day</span>
-                            <span>Aug 20</span>
-                        </div>
-                        <h3 class="tour-title">Khanpur Lake & Margalla</h3>
-                        <p class="tour-desc">A refreshing weekend getaway from Attock. Relax by the clear waters of Khanpur Lake with water sports, luxury boating, and a high-end family lunch.</p>
-                        <ul class="tour-details-list">
-                            <li>Executive Coaster Pick & Drop</li>
-                            <li>Boating & Jet Ski Ticket</li>
-                            <li>Buffet Lunch included</li>
-                            <li>Safe for women & kids</li>
-                        </ul>
-                        <div class="tour-footer">
-                            <div class="tour-price-box">
-                                <span class="tour-price-label">Price per head</span>
-                                <span class="tour-price">PKR 7,500</span>
+                        <div class="bento-footer">
+                            <div class="bento-price-group">
+                                <span class="bento-price-label">Per person</span>
+                                <span class="bento-price">PKR 24,500</span>
                             </div>
-                            <a href="#booking" class="btn btn-primary btn-magnetic" style="padding: 0.6rem 1.25rem; font-size: 0.8rem;" onclick="selectTour('Khanpur Lake & Margalla')">Book Now</a>
+                            <a href="#booking" class="btn btn-primary" onclick="selectTour('Siran Valley & Khanpur')">Book</a>
                         </div>
                     </div>
                 </div>
@@ -1080,357 +1258,447 @@
         </div>
     </section>
 
-    <!-- 4️⃣ BOOKING SECTION -->
-    <section id="booking" class="theme-light">
+    <!-- 5️⃣ WHY TRAVEL WITH US -->
+    <section id="why-us" class="theme-dark">
         <div class="container">
-            <div class="booking-container reveal">
-                <!-- Status overlays -->
+            <span class="section-label">The Safety Standard</span>
+            <h2 class="section-title">Why Families Choose Seeroo</h2>
+            <p class="section-subtitle">Our design principles are built entirely on safety, privacy, and upscale travel standards.</p>
+            
+            <div class="why-us-grid">
+                <!-- Reason 1 -->
+                <div class="why-us-card reveal">
+                    <div class="why-us-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3>Absolute Security</h3>
+                    <p>Strict identity vetting on registrations. Dedicated female tour managers onboard to accommodate mothers, daughters, and children during the tour.</p>
+                </div>
+
+                <!-- Reason 2 -->
+                <div class="why-us-card reveal" style="transition-delay: 0.1s;">
+                    <div class="why-us-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="3" width="15" height="13" rx="2" ry="2"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                    </div>
+                    <h3>Executive Logistics</h3>
+                    <p>We deploy modern, air-conditioned saloon coasters and tourist-class coaches. No overloaded vehicles. Safe, certified drivers experienced in northern terrains.</p>
+                </div>
+
+                <!-- Reason 3 -->
+                <div class="why-us-card reveal" style="transition-delay: 0.2s;">
+                    <div class="why-us-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Curated Stays</h3>
+                    <p>Only verified family hotels situated in safe, scenic localities. Clean bathrooms, backup generators, and local hospitality standards guaranteed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6️⃣ SOCIAL PROOF / REVIEWS -->
+    <section id="reviews" class="theme-light">
+        <div class="container">
+            <span class="section-label">Traveler Journals</span>
+            <h2 class="section-title">Trusted by Attock's Families</h2>
+            <p class="section-subtitle">Real experiences shared by local families and female travelers who explored Pakistan with us.</p>
+            
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card reveal">
+                    <div class="review-rating">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">"As a mother, security is my primary concern. Seeroo Travels exceeded expectations. The transport was clean, hotels were premium, and the environment was strictly family-only."</p>
+                    <div class="review-author">
+                        <img class="review-author-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Farida Shah">
+                        <div class="review-author-info">
+                            <h4>Farida Shah</h4>
+                            <span>Attock Cantt Resident</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card reveal" style="transition-delay: 0.1s;">
+                    <div class="review-rating">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">"My sister and I booked the Siri Paye trip. The coordination was flawless and the female tour lead was incredibly helpful. Highly recommend for girls seeking safe travel."</p>
+                    <div class="review-author">
+                        <img class="review-author-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Zainab Khan">
+                        <div class="review-author-info">
+                            <h4>Zainab Khan</h4>
+                            <span>Educator, Attock City</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card reveal" style="transition-delay: 0.2s;">
+                    <div class="review-rating">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">"Excellent hospitality, delicious meals, and strict schedule alignment. Travelling with kids was extremely convenient due to the spacing and logistics."</p>
+                    <div class="review-author">
+                        <img class="review-author-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Dr. Amjad Malik">
+                        <div class="review-author-info">
+                            <h4>Dr. Amjad Malik</h4>
+                            <span>Family Traveler</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7️⃣ BOOKING SECTION (DARK PANEL) -->
+    <section id="booking" class="theme-dark">
+        <div class="container">
+            <div class="booking-panel reveal">
+                <div class="booking-glow"></div>
+                
+                <!-- Submission Overlays -->
                 <div class="form-overlay" id="loadingOverlay">
                     <div class="spinner"></div>
-                    <h3 class="overlay-title">Processing Request</h3>
-                    <p class="overlay-desc">We are securely transmitting your details to our reservation registry. This will take just a moment.</p>
+                    <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">Securing your seat...</h3>
+                    <p style="color: var(--text-muted-parchment);">Connecting with our secure reservations ledger.</p>
                 </div>
 
                 <div class="form-overlay" id="successOverlay">
-                    <div class="spinner" style="border-top-color: #22c55e; animation: none; transform: scale(1.2); border-color: #22c55e; display: flex; align-items: center; justify-content: center; color: #22c55e; font-weight: bold; font-size: 1.5rem;">✓</div>
-                    <h3 class="overlay-title">Reservation Requested</h3>
-                    <p class="overlay-desc">Thank you for choosing Seeroo Travels. Our safety coordinator will contact you via WhatsApp shortly to finalize your booking details.</p>
-                    <button class="btn btn-primary btn-magnetic" onclick="closeOverlay('successOverlay')">Done</button>
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1.5rem;">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">Seat Reserved</h3>
+                    <p style="color: var(--text-muted-parchment); max-width: 450px; margin-bottom: 2rem;">A safety coordinator will contact you via WhatsApp shortly to confirm payment and coordination details.</p>
+                    <button class="btn btn-primary btn-magnetic" onclick="closeOverlay('successOverlay')">Close</button>
                 </div>
 
                 <div class="form-overlay" id="errorOverlay">
-                    <div class="spinner" style="border-top-color: #ef4444; animation: none; transform: scale(1.2); border-color: #ef4444; display: flex; align-items: center; justify-content: center; color: #ef4444; font-weight: bold; font-size: 1.5rem;">!</div>
-                    <h3 class="overlay-title">Something went wrong</h3>
-                    <p class="overlay-desc" id="errorMessageText">We were unable to submit your booking. Please verify your connection and try again.</p>
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1.5rem;">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">Submission failed</h3>
+                    <p style="color: var(--text-muted-parchment); max-width: 450px; margin-bottom: 2rem;" id="errorMessageText">We were unable to secure your connection. Please verify your credentials and try again.</p>
                     <button class="btn btn-primary btn-magnetic" onclick="closeOverlay('errorOverlay')">Try Again</button>
                 </div>
 
                 <div class="booking-intro">
-                    <span class="section-label">Reserve Journey</span>
-                    <h2 class="section-title" style="margin-bottom: 0.5rem;">Ready to experience the journey?</h2>
-                    <p>Provide your details below to initiate your secure reservation. Our booking team will follow up via WhatsApp within a few hours.</p>
+                    <span class="section-label">Initiate Journey</span>
+                    <h2 class="section-title" style="color: var(--text-parchment); margin-bottom: 1rem;">Ready to experience the journey?</h2>
+                    <p style="color: var(--text-muted-parchment);">Provide your preliminary details below. We will coordinate directly via WhatsApp for validation and tickets.</p>
                 </div>
 
                 <form class="booking-form" id="bookingForm" novalidate>
                     <div class="form-group">
-                        <label for="fullName" class="form-label">Full Name</label>
-                        <input type="text" id="fullName" class="form-input" placeholder="Your Name" required>
-                        <div class="error-message" id="fullNameError">Please enter your full name.</div>
+                        <input type="text" id="fullName" class="floating-input" placeholder=" " required>
+                        <label for="fullName" class="floating-label">Full Name</label>
+                        <div class="error-msg" id="fullNameError">Full name is required.</div>
                     </div>
 
                     <div class="form-group">
-                        <label for="phone" class="form-label">WhatsApp / Phone Number</label>
-                        <input type="tel" id="phone" class="form-input" placeholder="e.g. 03001234567" required>
-                        <div class="error-message" id="phoneError">Please enter a valid WhatsApp or phone number.</div>
+                        <input type="tel" id="phone" class="floating-input" placeholder=" " required>
+                        <label for="phone" class="floating-label">WhatsApp Number</label>
+                        <div class="error-msg" id="phoneError">A valid WhatsApp phone number is required.</div>
                     </div>
 
                     <div class="form-group">
-                        <label for="tourSelect" class="form-label">Select Destination</label>
-                        <select id="tourSelect" class="form-input" required style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill=%22%2352525b%22 height=%2224%22 viewBox=%220 0 24 24%22 width=%2224%22 xmlns=%22http://www.w3.org/2000/svg%22><path d=%22M7 10l5 5 5-5z%22/></svg>'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5rem;">
-                            <option value="" disabled selected>Choose a package...</option>
-                            <option value="Hunza Valley Odyssey">Hunza Valley Odyssey (7 Days)</option>
-                            <option value="Neelum Valley Escape">Neelum Valley Escape (5 Days)</option>
-                            <option value="Khanpur Lake & Margalla">Khanpur Lake & Margalla (1 Day)</option>
+                        <select id="tourSelect" class="floating-input form-select" required>
+                            <option value="" disabled selected></option>
+                            <option value="Shogran & Siri Paye">Shogran & Siri Paye (5 Days)</option>
+                            <option value="Siran Valley & Khanpur">Siran Valley & Khanpur (3 Days)</option>
                         </select>
-                        <div class="error-message" id="tourSelectError">Please select a tour package.</div>
+                        <label for="tourSelect" class="floating-label">Select Destination</label>
+                        <div class="error-msg" id="tourSelectError">Please select a destination.</div>
                     </div>
 
                     <div class="form-group">
-                        <label for="seats" class="form-label">Number of Seats</label>
-                        <input type="number" id="seats" class="form-input" min="1" max="20" placeholder="Number of family members" required>
-                        <div class="error-message" id="seatsError">Please enter a number between 1 and 20.</div>
+                        <input type="number" id="seats" class="floating-input" placeholder=" " min="1" max="20" required>
+                        <label for="seats" class="floating-label">Number of Seats</label>
+                        <div class="error-msg" id="seatsError">Enter a value between 1 and 20.</div>
                     </div>
 
-                    <div class="form-group form-full">
-                        <label for="requests" class="form-label">Special Requests & Safety Coordination Needs</label>
-                        <textarea id="requests" class="form-input" placeholder="Let us know if you require special seating, wheelchair space, or direct coordination with our female staff..."></textarea>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <input type="text" id="requests" class="floating-input" placeholder=" ">
+                        <label for="requests" class="floating-label">Special Needs or Coordination Requests (Optional)</label>
                     </div>
 
-                    <div class="form-full" style="text-align: center; margin-top: 2rem;">
-                        <button type="submit" class="btn btn-primary btn-magnetic" style="width: 100%; max-width: 320px;">Submit Reservation Request</button>
-                        <p class="form-microcopy">Our coordination team will contact you shortly to confirm your seat details.</p>
+                    <div style="grid-column: span 2; text-align: center; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary btn-magnetic" style="width: 100%; max-width: 320px;">Reserve Your Seat</button>
+                        <p style="font-size: 0.8rem; color: var(--text-muted-parchment); margin: 1.5rem auto 0;">Your reservation is secured under local safety laws.</p>
                     </div>
                 </form>
             </div>
         </div>
     </section>
 
-    <!-- 5️⃣ CONTACT SECTION -->
-    <section id="contact" class="theme-dark">
+    <!-- 8️⃣ FAQ ACCORDION -->
+    <section id="faqs" class="theme-light">
         <div class="container">
-            <div class="contact-grid">
-                <div class="contact-info reveal">
-                    <div>
-                        <span class="section-label">Connect With Us</span>
-                        <h2 class="section-title" style="color: var(--text-dark); margin-bottom: 1.5rem;">We are here to answer your questions.</h2>
-                        <p style="color: var(--text-muted-dark);">Reach out for detailed itineraries, custom family groups, or corporate booking requirements.</p>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <h4>Office Location</h4>
-                        <p>Main Branch, Cantt Area, Attock City, Pakistan</p>
-                    </div>
-
-                    <div class="contact-item">
-                        <h4>Contact Registry</h4>
-                        <p>WhatsApp: <a href="https://wa.me/923000000000" target="_blank">+92 (300) 000-0000</a></p>
-                        <p>Call Center: +92 (57) 123-4567</p>
-                    </div>
-
-                    <div class="contact-item">
-                        <h4>Safety Officer Desk</h4>
-                        <p>Available 24/7 during ongoing tours for families and ladies safety coordinates.</p>
+            <div style="text-align: center; margin-bottom: 5rem;">
+                <span class="section-label">Travel Guide</span>
+                <h2 class="section-title">Frequently Answered Details</h2>
+                <p class="section-subtitle" style="margin: 0 auto;">Everything you need to plan your tour with absolute peace of mind.</p>
+            </div>
+            
+            <div class="faq-list">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <h3>Is the group environment secure for solo female travelers?</h3>
+                        <span class="faq-icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. We operate strictly family-only cohorts. Every trip includes dedicated female tour coordinators to assist ladies and children. We strictly prohibit solo male registrations to maintain absolute comfort and security.</p>
                     </div>
                 </div>
 
-                <div class="map-wrapper reveal" style="transition-delay: 0.2s;">
-                    <!-- Embed Google Maps pointer for Attock City -->
-                    <iframe class="map-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106093.00392078652!2d72.28588825838048!3d33.77601955146746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df6c2c62c2f6d5%3A0xc39f8f26ee20815!2sAttock%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1689254000000!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <h3>What are the pickup locations in Attock?</h3>
+                        <span class="faq-icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our primary executive pickup stations are located at Main Cantt Plaza (Attock Cantt) and the Central General Bus Stand in Attock City. We arrange secure parking facilities for travelers leaving their private cars behind.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <h3>What is your refund policy in case of sudden changes?</h3>
+                        <span class="faq-icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We provide a 100% refund for cancellations done 7 days prior to departure. Within 3-7 days, a 50% refund is issued. Cancelations within 72 hours are non-refundable, but can be rescheduled for future tour slots depending on availability.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 6️⃣ FOOTER -->
+    <!-- 9️⃣ FINAL CTA SECTION -->
+    <section id="final-cta">
+        <div class="final-cta-content">
+            <h2>The Highlands Are Waiting.</h2>
+            <p>Create unforgettable, worry-free memories with your loved ones this season.</p>
+            <a href="#booking" class="btn btn-primary btn-magnetic">Reserve Your Seat</a>
+        </div>
+    </section>
+
+    <!-- 🔟 FOOTER -->
     <footer>
         <div class="footer-grid">
-            <div class="footer-brand">
-                <span class="footer-logo">SEEROO TRAVELS ATTOCK</span>
-                <p class="footer-tagline">Creating memorable, safe, and premium domestic journeys across Pakistan. Attock's trusted travel partner for families.</p>
+            <div class="footer-info">
+                <a href="#" class="logo-group">
+                    <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                    </svg>
+                    <span class="logo-wordmark" style="color: var(--text-parchment);">SEEROO</span>
+                </a>
+                <p class="footer-tagline">Attock's premier domestic travel agency. Providing structured, safe, and elite tours for families and ladies across Pakistan.</p>
             </div>
-            <div class="footer-socials">
-                <a href="#" target="_blank">Facebook</a>
-                <a href="#" target="_blank">Instagram</a>
-                <a href="#" target="_blank">WhatsApp Channel</a>
+            
+            <div class="footer-links-group">
+                <h4>Destinations</h4>
+                <ul class="footer-links-list">
+                    <li><a href="#tours">Shogran & Siri Paye</a></li>
+                    <li><a href="#tours">Siran Valley & Khanpur Dam</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-group">
+                <h4>Safety Coordinates</h4>
+                <ul class="footer-links-list">
+                    <li><a href="https://wa.me/923000000000" target="_blank">WhatsApp Desk</a></li>
+                    <li><a href="#contact">Contact Registry</a></li>
+                </ul>
             </div>
         </div>
+
         <div class="footer-bottom">
             <p>&copy; 2026 Seeroo Travels Attock. All rights reserved.</p>
-            <p>Designed for absolute trust and comfort.</p>
+            <p>Secure. Premium. Authentic.</p>
         </div>
     </footer>
 
-    <!-- Interactive JavaScript Engine -->
+    <!-- Interactive Scripting Engine -->
     <script>
-        // BACKEND APPS SCRIPT CONFIGURATION
-        // REPLACE with deployed Apps Script Web App URL and Key when configuring
+        // BACKEND DATABASE SYNC
         const API_URL = "YOUR_APPS_SCRIPT_URL_HERE";
         const API_KEY = "YOUR_SECURE_API_KEY_HERE";
 
-        // Navigation Header Style on Scroll
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            const currentSection = getActiveSection();
-            if (window.scrollY > 50) {
-                if (currentSection === 'theme-dark') {
-                    header.className = 'scrolled-dark';
-                } else {
-                    header.className = 'scrolled';
-                }
-            } else {
-                header.className = '';
-            }
-        });
-
-        function getActiveSection() {
-            const scrollPos = window.scrollY + 100;
-            const sections = document.querySelectorAll('section, footer');
-            let activeClass = 'theme-light';
-            sections.forEach(sec => {
-                if (scrollPos >= sec.offsetTop && scrollPos < (sec.offsetTop + sec.offsetHeight)) {
-                    if (sec.classList.contains('theme-dark') || sec.tagName.toLowerCase() === 'footer') {
-                        activeClass = 'theme-dark';
-                    } else {
-                        activeClass = 'theme-light';
-                    }
-                }
-            });
-            return activeClass;
-        }
-
-        // Mobile Navigation Toggle
-        const hamburger = document.getElementById('hamburger');
-        const navLinks = document.getElementById('navLinks');
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('mobile-active');
-            hamburger.classList.toggle('active');
-        });
-
-        // Preselect Tour on Tour Card CTA click
+        // Preselect selection in form
         function selectTour(tourName) {
             const selectEl = document.getElementById('tourSelect');
             selectEl.value = tourName;
-            // Clear any error
+            
+            // Trigger floating label layout change
+            selectEl.dispatchEvent(new Event('change'));
             document.getElementById('tourSelectError').style.display = 'none';
         }
 
-        // Custom Interactive Cursor
-        const cursor = document.getElementById('customCursor');
-        const cursorDot = document.getElementById('customCursorDot');
-        
-        let mouseX = 0, mouseY = 0;
-        let cursorX = 0, cursorY = 0;
-        let dotX = 0, dotY = 0;
-
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
+        // Setup Floating Select UI Event
+        const tourSelect = document.getElementById('tourSelect');
+        tourSelect.addEventListener('change', () => {
+            if (tourSelect.value !== '') {
+                tourSelect.placeholder = 'Selected';
+            }
         });
 
-        // Hide cursor when leaving window
-        document.addEventListener('mouseleave', () => {
-            cursor.style.opacity = 0;
-            cursorDot.style.opacity = 0;
-        });
-        document.addEventListener('mouseenter', () => {
-            cursor.style.opacity = 1;
-            cursorDot.style.opacity = 1;
-        });
-
-        function animateCursor() {
-            // Apply delay to outer circle for visual lag effect
-            cursorX += (mouseX - cursorX) * 0.15;
-            cursorY += (mouseY - cursorY) * 0.15;
-            
-            // Apply direct position to dot
-            dotX += (mouseX - dotX) * 0.9;
-            dotY += (mouseY - dotY) * 0.9;
-
-            cursor.style.left = `${cursorX}px`;
-            cursor.style.top = `${cursorY}px`;
-            
-            cursorDot.style.left = `${dotX}px`;
-            cursorDot.style.top = `${dotY}px`;
-
-            requestAnimationFrame(animateCursor);
-        }
-        animateCursor();
-
-        // Magnetic Buttons Interaction Effect
-        const magneticButtons = document.querySelectorAll('.btn-magnetic');
-        magneticButtons.forEach(btn => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
+        // Magnetic Hover Effect
+        const magneticElements = document.querySelectorAll('.btn-magnetic');
+        magneticElements.forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
                 const x = e.clientX - rect.left - (rect.width / 2);
                 const y = e.clientY - rect.top - (rect.height / 2);
-                
-                // Pull button coordinates towards cursor position
-                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-                btn.style.transition = 'none';
-
-                // Inflate cursor overlay
-                cursor.style.width = '35px';
-                cursor.style.height = '35px';
+                el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                el.style.transition = 'none';
             });
-
-            btn.addEventListener('mouseleave', () => {
-                // Return button to origin
-                btn.style.transform = 'translate(0, 0)';
-                btn.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-                
-                // Reset cursor
-                cursor.style.width = '20px';
-                cursor.style.height = '20px';
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'translate(0, 0)';
+                el.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
             });
         });
 
-        // Scroll Reveal Animation (Intersection Observer)
+        // FAQ Accordion Toggle Interaction
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Reset all
+                faqItems.forEach(i => i.classList.remove('active'));
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll Reveal Triggers
         const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -60px 0px'
+        };
         const revealObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
-                    observer.unobserve(entry.target); // Trigger only once
+                    observer.unobserve(entry.target);
                 }
             });
-        }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        });
+        }, observerOptions);
 
         revealElements.forEach(el => revealObserver.observe(el));
 
-        // Booking Form Validator & Fetch POST Engine
+        // Form Validation & Secure Submit
         const form = document.getElementById('bookingForm');
-        
-        // Element Fields
         const fullName = document.getElementById('fullName');
         const phone = document.getElementById('phone');
-        const tourSelect = document.getElementById('tourSelect');
         const seats = document.getElementById('seats');
         const requests = document.getElementById('requests');
 
-        // Error message text elements
         const fullNameError = document.getElementById('fullNameError');
         const phoneError = document.getElementById('phoneError');
         const tourSelectError = document.getElementById('tourSelectError');
         const seatsError = document.getElementById('seatsError');
 
-        // Status overlays
         const loadingOverlay = document.getElementById('loadingOverlay');
         const successOverlay = document.getElementById('successOverlay');
         const errorOverlay = document.getElementById('errorOverlay');
 
-        function closeOverlay(overlayId) {
-            document.getElementById(overlayId).classList.remove('active');
+        function closeOverlay(id) {
+            document.getElementById(id).classList.remove('active');
         }
 
         form.addEventListener('submit', (e) => {
             e.preventDefault();
             
-            // Basic Form Validation Reset
-            let isValid = true;
+            // Clear prior warnings
             fullNameError.style.display = 'none';
             phoneError.style.display = 'none';
             tourSelectError.style.display = 'none';
             seatsError.style.display = 'none';
 
-            // Validate Full Name
+            let valid = true;
+
             if (!fullName.value.trim()) {
                 fullNameError.style.display = 'block';
-                isValid = false;
+                valid = false;
             }
 
-            // Validate Phone (At least 10 digits for Pakistan format)
             const cleanPhone = phone.value.trim().replace(/\D/g, '');
             if (cleanPhone.length < 10) {
                 phoneError.style.display = 'block';
-                isValid = false;
+                valid = false;
             }
 
-            // Validate Tour Select
             if (!tourSelect.value) {
                 tourSelectError.style.display = 'block';
-                isValid = false;
+                valid = false;
             }
 
-            // Validate Seats
-            const numSeats = parseInt(seats.value);
-            if (isNaN(numSeats) || numSeats < 1 || numSeats > 20) {
+            const seatCount = parseInt(seats.value);
+            if (isNaN(seatCount) || seatCount < 1 || seatCount > 20) {
                 seatsError.style.display = 'block';
-                isValid = false;
+                valid = false;
             }
 
-            if (!isValid) return;
+            if (!valid) return;
 
-            // Prepare Request Payload
+            // Submit
+            loadingOverlay.classList.add('active');
+
             const payload = {
                 name: fullName.value.trim(),
                 phone: phone.value.trim(),
                 tour: tourSelect.value,
-                seats: numSeats,
+                seats: seatCount,
                 requests: requests.value.trim()
             };
 
-            // Display loading overlay
-            loadingOverlay.classList.add('active');
-
-            // Send Booking details to Google Sheets Web App
             fetch(API_URL, {
                 method: 'POST',
                 mode: 'cors',
                 headers: {
-                    'Content-Type': 'text/plain;charset=utf-8', // Bypass CORS preflight pre-checking
+                    'Content-Type': 'text/plain;charset=utf-8'
                 },
                 body: JSON.stringify({
                     apiKey: API_KEY,
@@ -1439,7 +1707,7 @@
             })
             .then(response => {
                 if (!response.ok) {
-                    throw new Error('Server returned error response code');
+                    throw new Error('Connection failed');
                 }
                 return response.json();
             })
@@ -1448,16 +1716,18 @@
                 if (res.status === 'success') {
                     successOverlay.classList.add('active');
                     form.reset();
+                    // Reset custom placeholders
+                    tourSelect.placeholder = '';
                 } else {
-                    document.getElementById('errorMessageText').innerText = res.message || 'System validation failed. Please check input parameters.';
+                    document.getElementById('errorMessageText').innerText = res.message || 'Validation failed on server.';
                     errorOverlay.classList.add('active');
                 }
             })
             .catch(err => {
                 loadingOverlay.classList.remove('active');
-                document.getElementById('errorMessageText').innerText = 'Unable to establish a secure database connection. Please double check implementation guide config.';
+                document.getElementById('errorMessageText').innerText = 'Could not establish connection to the reservation ledger. Check database configurations.';
                 errorOverlay.classList.add('active');
-                console.error('Request failed:', err);
+                console.error(err);
             });
         });
     </script>
